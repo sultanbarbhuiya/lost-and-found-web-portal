@@ -126,12 +126,11 @@ function Admin() {
         <div
           key={item._id}
           className="
+            relative
             bg-white
-            rounded-2xl
+            rounded-xl
             shadow-md
             overflow-hidden
-            hover:shadow-xl
-            transition
           "
         >
 
@@ -144,6 +143,32 @@ function Admin() {
               object-cover
             "
           />
+
+          <div className="
+            absolute
+            top-4
+            right-4
+          ">
+
+            <span className={`
+              px-4
+              py-1
+              text-sm
+              font-bold
+              text-white
+              shadow-md
+
+              ${item.type.toLowerCase() === "lost"
+                ? "bg-red-600"
+                : "bg-blue-600"
+              }
+            `}>
+
+              {item.type.toUpperCase()}
+
+            </span>
+
+          </div>
 
           <div className="p-5">
 
