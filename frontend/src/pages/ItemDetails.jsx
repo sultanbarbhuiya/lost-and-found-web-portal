@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import axios from "axios";
+import toast from "react-hot-toast";
 
 function ItemDetails() {
 
@@ -70,7 +71,7 @@ function ItemDetails() {
         }
       );
 
-      alert("Claim Submitted");
+      toast.success("Claim Submitted");
 
       setClaimed(true);
 
@@ -87,7 +88,7 @@ function ItemDetails() {
 
       console.log(error);
 
-      alert("Claim Failed");
+      toast.error("Claim Failed");
 
     }
 
@@ -138,8 +139,8 @@ function ItemDetails() {
             src={`http://localhost:5000/uploads/${item.image}`}
             alt={item.title}
             className="
-              w-full
-              h-[500px]
+              w-100px
+              h-[250px] md:h-[500px]
               object-cover
             "
           />
@@ -186,7 +187,7 @@ function ItemDetails() {
           ">
 
             <h1 className="
-              text-4xl
+              text-2xl md:text-4xl
               font-bold
             ">
 

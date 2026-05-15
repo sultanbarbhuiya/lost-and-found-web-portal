@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
+import toast from "react-hot-toast";
 
 function PostItem() {
 
@@ -47,12 +48,19 @@ function PostItem() {
 
       data.append("image", image);
 
+      const token = localStorage.getItem("token");
+
       const response = await axios.post(
         "http://localhost:5000/api/items/create",
-        data
+        data,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`
+          }
+        }
       );
 
-      alert(response.data.message);
+      toast.success(response.data.message);
 
       setFormData({
         title: "",
@@ -70,7 +78,7 @@ function PostItem() {
 
       console.log(error);
 
-      alert(
+      toast.error(
         error.response?.data?.message ||
         "Something went wrong"
       );
@@ -94,7 +102,7 @@ function PostItem() {
         onSubmit={handleSubmit}
         className="
           bg-white
-          p-8
+          p-5 md:p-8
           rounded-xl
           shadow-md
           w-full
@@ -103,7 +111,7 @@ function PostItem() {
       >
 
         <h1 className="
-          text-3xl
+          text-2xl md:text-3xl
           font-bold
           mb-6
           text-center

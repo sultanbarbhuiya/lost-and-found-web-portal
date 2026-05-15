@@ -12,6 +12,7 @@ import Admin from "./pages/Admin";
 import ProtectedRoute from "./components/ProtectedRoute";
 import ItemDetails from "./pages/ItemDetails";
 import AdminRoute from "./components/AdminRoute";
+import Footer from "./components/Footer";
 
 function App() {
   return (
@@ -61,6 +62,8 @@ function App() {
         />
 
       </Routes>
+
+      <Footer/>
 
     </BrowserRouter>
 

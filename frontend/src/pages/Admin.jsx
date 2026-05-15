@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
+import toast from "react-hot-toast";
 
 function Admin() {
 
@@ -55,7 +56,7 @@ function Admin() {
         `http://localhost:5000/api/items/approve/${id}`
       );
 
-      alert("Item Approved");
+      toast.success("Item Approved");
 
       fetchAllItems();
 
@@ -75,7 +76,7 @@ function Admin() {
         `http://localhost:5000/api/items/reject/${id}`
       );
 
-      alert("Item Rejected");
+      toast.error("Item Rejected");
 
       fetchAllItems();
 
@@ -95,7 +96,7 @@ function Admin() {
         `http://localhost:5000/api/items/complete/${id}`
       );
 
-      alert("Item Returned To Owner");
+      toast.success("Item Returned To Owner");
 
       fetchAllItems();
 
@@ -263,7 +264,7 @@ function Admin() {
         {/* MAIN TITLE */}
 
         <h1 className="
-          text-5xl
+          text-3xl md:text-5xl
           font-extrabold
           text-center
           mb-4

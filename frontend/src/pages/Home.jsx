@@ -42,40 +42,49 @@ function Home() {
         search.toLowerCase()
       );
 
-    let matchesFilter = true;
+    // ALL ITEMS
 
     if (filter === "all") {
 
-      matchesFilter =
-        item.status === "approved" ||
-        item.status === "completed";
+      return matchesSearch;
 
     }
 
-    else if (filter === "lost") {
+    // LOST ITEMS
 
-      matchesFilter =
-        item.type === "lost" &&
-        item.status === "approved";
+    if (filter === "lost") {
 
-    }
-
-    else if (filter === "found") {
-
-      matchesFilter =
-        item.type === "found" &&
-        item.status === "approved";
+      return (
+        matchesSearch &&
+        item.type.toLowerCase() === "lost"
+      );
 
     }
 
-    else if (filter === "completed") {
+    // FOUND ITEMS
 
-      matchesFilter =
-        item.status === "completed";
+    if (filter === "found") {
+
+      return (
+        matchesSearch &&
+        item.type.toLowerCase() === "found"
+      );
 
     }
 
-    return matchesSearch && matchesFilter;
+    // COMPLETED ITEMS
+
+    if (filter === "completed") {
+
+      return (
+        matchesSearch &&
+        item.type.toLowerCase() === "found" &&
+        item.status === "completed"
+      );
+
+    }
+
+    return matchesSearch;
 
   });
 
@@ -89,15 +98,15 @@ function Home() {
       {/* HERO SECTION */}
 
       <div className="
-        bg-black
-        text-white
+        bg-gray-500
+        text-black
         py-20
         px-10
         text-center
       ">
 
         <h1 className="
-          text-5xl
+          text-3xl md:text-5xl
           font-bold
           mb-4
         ">
@@ -107,7 +116,7 @@ function Home() {
         </h1>
 
         <p className="
-          text-lg
+          text-sm md:text-lg
           text-gray-300
           max-w-2xl
           mx-auto
@@ -137,9 +146,10 @@ function Home() {
           className={`
             px-5
             py-2
-            rounded-full
+            rounded-2xl
             text-white
             transition
+            active:scale-95
 
             ${filter === "all"
               ? "bg-black"
@@ -157,9 +167,10 @@ function Home() {
           className={`
             px-5
             py-2
-            rounded-full
+            rounded-2xl
             text-white
             transition
+            active:scale-95
 
             ${filter === "lost"
               ? "bg-red-600"
@@ -177,9 +188,10 @@ function Home() {
           className={`
             px-5
             py-2
-            rounded-full
+            rounded-2xl
             text-white
             transition
+            active:scale-95
 
             ${filter === "found"
               ? "bg-blue-600"
@@ -197,9 +209,10 @@ function Home() {
           className={`
             px-5
             py-2
-            rounded-full
+            rounded-2xl
             text-white
             transition
+            active:scale-95
 
             ${filter === "completed"
               ? "bg-green-700"
@@ -235,7 +248,7 @@ function Home() {
             max-w-xl
             border
             p-4
-            rounded-xl
+            rounded-4xl
             shadow-sm
             focus:outline-none
             bg-white
@@ -252,6 +265,13 @@ function Home() {
           text-3xl
           font-bold
           mb-8
+          border
+          border-yellow-300
+          bg-green-100
+          rounded-xl
+          p-4
+          text-center
+          
         ">
 
           Available Items

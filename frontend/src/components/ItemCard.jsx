@@ -20,7 +20,7 @@ function ItemCard({ item }) {
           src={`http://localhost:5000/uploads/${item.image}`}
           alt={item.title}
           className="
-            w-full
+            w-stretch
             h-56
             object-cover
           "

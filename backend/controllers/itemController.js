@@ -23,7 +23,7 @@ const createItem = async (req, res) => {
         type,
         location,
         image: req.file ? req.file.filename : "",
-        user: "6a04009b5f1dc55e82eb5b1f"
+        user: req.user.id
     });
 
     await newItem.save();

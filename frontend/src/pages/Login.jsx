@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
+import toast from "react-hot-toast";
 
 function Login() {
 
@@ -50,13 +51,19 @@ function Login() {
           response.data.role
         );
 
-        alert("Login Successful");
+        toast.success("Logged in successfully");
 
-        window.location.href = "/";
+        setTimeout(() => {
+
+          navigate("/");
+
+          window.location.reload();
+
+        }, 2000);
 
       } else {
 
-        alert("Registration Successful");
+        toast.success("Registration Successful");
 
         setIsLogin(true);
 
@@ -72,7 +79,7 @@ function Login() {
 
       console.log(error);
 
-      alert(
+      toast.error(
         error.response?.data?.message ||
         "Something went wrong"
       );
@@ -96,7 +103,7 @@ function Login() {
         onSubmit={handleSubmit}
         className="
           bg-white
-          p-8
+          p-5 md:p-8
           rounded-xl
           shadow-md
           w-full
@@ -105,7 +112,7 @@ function Login() {
       >
 
         <h1 className="
-          text-3xl
+          text-2xl md:text-3xl
           font-bold
           mb-6
           text-center
